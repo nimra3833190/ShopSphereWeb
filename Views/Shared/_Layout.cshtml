@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ShopSphere</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    
+    <style>
+        html, body { width: 100%; max-width: 100%; }
+        main { padding-bottom: 0; }
+    </style>
+    </head>
+<body>
+
+    @{ 
+        var ctrl = (string)ViewContext.RouteData.Values["controller"] ?? string.Empty;
+        var act = (string)ViewContext.RouteData.Values["action"] ?? string.Empty;
+        var hideHeader = (bool?)ViewData["HideHeader"] ?? false;
+        if (ctrl == "Account" && (act == "Login" || act == "Register")) { hideHeader = true; }
+    }
+    @if (!hideHeader)
+    {
+        <partial name="_Header" />
+    }
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    @if (ctrl == "Account" && (act == "Login" || act == "Register"))
+    {
+        <footer class="auth-footer">
+            <div class="auth-footer-inner">
+                <span>© 2025 ShopSphere. All rights reserved.</span>
+                <span class="auth-divider">|</span>
+                <a asp-controller="Home" asp-action="Privacy">Privacy Policy</a>
+                <span class="auth-divider">|</span>
+                <a href="#">Terms</a>
+            </div>
+            <style>
+                .auth-footer { background:#f9fafb; padding:.75rem 1rem; }
+                .auth-footer-inner { max-width:1200px; margin:0 auto; text-align:center; font-size:.85rem; color:#6b7280; }
+                .auth-footer-inner a { color:#4b5563; text-decoration:none; margin:0 .25rem; }
+                .auth-footer-inner a:hover { color:#111827; }
+                .auth-divider { margin:0 .25rem; color:#d1d5db; }
+            </style>
+        </footer>
+    }
+    else
+    {
+        <partial name="_Footer" />
+    }
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

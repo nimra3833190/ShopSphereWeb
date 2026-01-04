@@ -1,0 +1,251 @@
+@{
+    ViewData["Title"] = "Login";
+}
+
+
+<style>
+    :root {
+        --bg-start: #5b21b6;
+        --bg-end: #fb7185;
+        --card-bg: rgba(255,255,255,0.04);
+        --accent: #fff7ed;
+        --muted: rgba(255,255,255,0.8);
+    }
+
+    .login-hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(120deg, var(--bg-start) 0%, #0891b2 50%, var(--bg-end) 100%),
+                    url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1920&h=1080&fit=crop') center/cover;
+        background-blend-mode: overlay;
+        padding: 3.5rem 1rem;
+        color: var(--accent);
+        position: relative;
+    }
+
+    .login-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(120deg, var(--bg-start) 0%, #0891b2 50%, var(--bg-end) 100%);
+        opacity: 0.85;
+        backdrop-filter: blur(10px);
+        z-index: 0;
+    }
+
+    .login-hero > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 480px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.15), rgba(255,255,255,0.1));
+        border-radius: 16px;
+        padding: 1.75rem;
+        box-shadow: 0 10px 30px rgba(2,6,23,0.45);
+        border: 1px solid rgba(255,255,255,0.2);
+        color: var(--muted);
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+    }
+
+    .brand {
+        display: flex;
+        gap: .75rem;
+        align-items: center;
+        margin-bottom: .75rem;
+    }
+
+        .brand svg {
+            filter: drop-shadow(0 4px 16px rgba(0,0,0,0.35));
+        }
+
+    .login-title {
+        margin-bottom: .25rem;
+        color: #fff;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+    }
+
+    .login-sub {
+        margin-bottom: 1rem;
+        color: rgba(255,255,255,0.75);
+        font-size: .95rem;
+    }
+
+    .form-control {
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.06);
+        color: var(--accent);
+        padding: .85rem .9rem;
+        border-radius: .6rem;
+    }
+
+        .form-control:focus {
+            box-shadow: 0 6px 18px rgba(11, 85, 220, 0.12);
+            border-color: rgba(255,255,255,0.22);
+            outline: none;
+        }
+
+    .input-group-text {
+        background: transparent;
+        border: 0;
+        color: var(--muted);
+        padding-right: .5rem;
+    }
+
+    .input-group {
+        position: relative;
+    }
+
+    .btn-login {
+        width: 100%;
+        padding: .75rem;
+        border-radius: .65rem;
+        font-weight: 600;
+        color: #0b1020;
+        background: linear-gradient(90deg,#ffd166 0%, #ffb4a2 100%);
+        border: none;
+        box-shadow: 0 8px 20px rgba(255,177,140,0.16);
+    }
+
+    .small-action {
+        font-size: .9rem;
+        color: rgba(255,255,255,0.75);
+    }
+
+    .link-light {
+        color: #fff;
+        text-decoration: underline;
+    }
+
+    .divider {
+        text-align: center;
+        margin: 1rem 0;
+        color: rgba(255,255,255,0.06);
+        font-size: .85rem;
+    }
+
+    @@media (max-width:767px) {
+        .login-card {
+            padding: 1.25rem;
+            border-radius: 12px;
+        }
+
+        .login-hero {
+            padding: 2.25rem 1rem;
+            min-height: 65vh;
+        }
+    }
+</style>
+
+<section class="login-hero">
+    <div class="login-card">
+        <div class="brand">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="1.5" y="3.5" width="21" height="13" rx="3" fill="white" fill-opacity="0.06" />
+                <path d="M3 7h18" stroke="#fff" stroke-opacity="0.14" stroke-width="1.2" />
+                <circle cx="12" cy="18" r="2" fill="#ffd166" />
+            </svg>
+
+            <div>
+                <div class="login-title">Welcome back</div>
+                <div class="login-sub">Sign in to continue to your dashboard</div>
+            </div>
+        </div>
+
+        <form asp-controller="Account" asp-action="Login" method="post" novalidate>
+            @Html.AntiForgeryToken()
+            <div class="mb-3">
+                <label for="email" class="form-label small-action">Email</label>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <!-- mail icon -->
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M3 7.5v9A2.5 2.5 0 0 0 5.5 19h13A2.5 2.5 0 0 0 21 16.5v-9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M21 7.5L12 13 3 7.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                    <input type="email" class="form-control" id="email" name="Email" placeholder="you@domain.com" required />
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label small-action">Password</label>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <!-- lock icon -->
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <rect x="4" y="11" width="16" height="9" rx="2" stroke="currentColor" stroke-width="1.2" />
+                            <path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.2" />
+                        </svg>
+                    </span>
+                    <input type="password" class="form-control" id="password" name="Password" placeholder="••••••••" required style="padding-right: 2.5rem;" />
+                    <button type="button" class="btn btn-sm" id="pwToggle" style="background:transparent;border:0;color:var(--muted);box-shadow:none;padding:.35rem .5rem;position:absolute;right:0.5rem;z-index:10;cursor:pointer;">
+                        <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                        <svg id="eyeOffIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:none;">
+                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="1" y1="1" x2="23" y2="23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="true" id="remember" name="RememberMe" />
+                    <label class="form-check-label small-action" for="remember">Remember me</label>
+                </div>
+                <a asp-controller="Account" asp-action="Register" class="small-action link-light">Create account</a>
+            </div>
+
+            <button type="submit" class="btn btn-login mb-2">Log in</button>
+            @if (ViewBag.Error != null)
+            {
+                <div class="mb-3" style="background: rgba(255,107,107,0.1); padding: 0.75rem; border-radius: 0.5rem; border-left: 3px solid #ff6b6b; color: #fff;">
+                    <strong>@ViewBag.Error</strong>
+                </div>
+            }
+
+            <div class="divider">or</div>
+
+            <div class="text-center">
+                <a href="#" class="small-action" onclick="alert('Social login not configured'); return false;">Continue with Google</a>
+            </div>
+        </form>
+    </div>
+</section>
+
+
+<script>
+    (function(){
+        var toggle = document.getElementById('pwToggle');
+        var pwd = document.getElementById('password');
+        var eyeIcon = document.getElementById('eyeIcon');
+        var eyeOffIcon = document.getElementById('eyeOffIcon');
+        
+        if (!toggle || !pwd || !eyeIcon || !eyeOffIcon) return;
+        
+        toggle.addEventListener('click', function(){
+            if (pwd.type === 'password') {
+                pwd.type = 'text';
+                eyeIcon.style.display = 'none';
+                eyeOffIcon.style.display = 'block';
+            } else {
+                pwd.type = 'password';
+                eyeIcon.style.display = 'block';
+                eyeOffIcon.style.display = 'none';
+            }
+        });
+    })();
+</script>

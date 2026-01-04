@@ -1,0 +1,91 @@
+@model List<ShopSphereWeb.Models.Product>
+@{
+    Layout = "_AdminLayout";
+}
+@{
+    ViewData["Title"] = "Admin Products";
+}
+
+<style>
+    .admin-list { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .title { font-size: 1.75rem; font-weight: 800; color: #1a1a1a; }
+    .btn-add { padding: 0.6rem 1rem; border-radius: 10px; color: white; background: linear-gradient(135deg, #5b21b6, #fb7185, #3b82f6); text-decoration: none; font-weight: 700; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0 12px; }
+    th, td { background: white; padding: 0.9rem; }
+    th { text-align: left; font-weight: 800; color: #374151; }
+    tr { box-shadow: 0 4px 16px rgba(0,0,0,0.06); border-radius: 12px; }
+    .img { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; background: #f5f5f5; }
+    .status { font-weight: 700; }
+    .status.active { color: #16a34a; }
+    .status.inactive { color: #ef4444; }
+    .actions { display: flex; gap: .5rem; }
+    .btn { padding: 0.5rem 0.8rem; border-radius: 10px; text-decoration: none; font-weight: 700; }
+    .btn-edit { background: #f3f4f6; color: #111827; }
+    .btn-delete { background: #ef4444; color: white; border: none; }
+</style>
+
+<div class="admin-list">
+    <div class="header">
+        <div class="title">Products</div>
+        <a asp-controller="Product" asp-action="AddProduct" class="btn-add">Add New Product</a>
+    </div>
+    
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div style="background:#dcfce7;border-left:4px solid #16a34a;color:#14532d;padding:.75rem 1rem;border-radius:.5rem;margin-bottom:1rem;">
+            <strong>@TempData["SuccessMessage"]</strong>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div style="background:#fee2e2;border-left:4px solid #ef4444;color:#7f1d1d;padding:.75rem 1rem;border-radius:.5rem;margin-bottom:1rem;">
+            <strong>@TempData["ErrorMessage"]</strong>
+        </div>
+    }
+
+    <table>
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th style="width:160px">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                var final = p.DiscountPrice.HasValue ? p.DiscountPrice.Value : p.Price;
+                <tr>
+                    <td><img class="img" src="@p.ImageUrl" alt="@p.ProductName" onerror="this.src='https://via.placeholder.com/100x100?text=No+Image'" /></td>
+                    <td>@p.ProductName</td>
+                    <td>@p.Category</td>
+                    <td>$@final.ToString("F2")</td>
+                    <td>
+                        <form asp-controller="Product" asp-action="UpdateStatus" method="post" style="display:inline;">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@p.ProductId" />
+                            <label class="status @(p.IsActive ? "active" : "inactive")" style="display:inline-flex; align-items:center; gap:.5rem;">
+                                <input type="checkbox" name="isActive" value="true" @(p.IsActive ? "checked" : "") onchange="this.form.submit()" />
+                                @(p.IsActive ? "Active" : "Inactive")
+                            </label>
+                        </form>
+                    </td>
+                    <td>
+                        <div class="actions">
+                            <a asp-controller="Product" asp-action="EditProduct" asp-route-id="@p.ProductId" class="btn btn-edit">Edit</a>
+                            <form asp-controller="Product" asp-action="DeleteProduct" method="post" onsubmit="return confirm('Delete this product?');">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@p.ProductId" />
+                                <button type="submit" class="btn btn-delete">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

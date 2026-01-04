@@ -1,0 +1,71 @@
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-brand">
+                    <div class="footer-logo">S</div>
+                    <div>
+                        <div class="footer-title">ShopSphere</div>
+                        <div class="footer-tagline">Quality products, modern shopping.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-col">
+                <div class="footer-title">Quick Links</div>
+                <ul class="footer-links">
+                    <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                    <li><a asp-controller="Product" asp-action="Index">Shop</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <div class="footer-title">Contact</div>
+                <div class="footer-contact">
+                    <a class="footer-email" href="mailto:support@shopsphere.com">support@shopsphere.com</a>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Twitter" class="social-link">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53A4.48 4.48 0 0 0 12 8v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Instagram" class="social-link">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="3" y="3" width="18" height="18" rx="4"/>
+                                <circle cx="12" cy="12" r="4"/>
+                                <circle cx="17.5" cy="6.5" r="1"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2025 ShopSphere</span>
+        </div>
+    </div>
+    <style>
+        .site-footer { background: #f9fafb; padding: 2rem 0; margin-top: 3rem; }
+        .footer-container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+        .footer-grid { display: grid; grid-template-columns: repeat(3, minmax(220px, 1fr)); gap: 1.5rem; align-items: start; }
+        .footer-col { color: #374151; font-size: 0.9rem; }
+        .footer-brand { display: flex; align-items: center; gap: 0.75rem; }
+        .footer-logo { width: 32px; height: 32px; border: 1px solid #e5e7eb; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #1f2937; }
+        .footer-title { font-weight: 600; color: #111827; margin-bottom: 0.5rem; font-size: 0.95rem; }
+        .footer-tagline { color: #6b7280; }
+        .footer-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
+        .footer-links a { color: #4b5563; text-decoration: none; }
+        .footer-links a:hover { color: #111827; }
+        .footer-contact { display: grid; gap: 0.5rem; }
+        .footer-email { color: #4b5563; text-decoration: none; }
+        .footer-email:hover { color: #111827; }
+        .footer-social { display: flex; gap: 0.5rem; }
+        .social-link { width: 28px; height: 28px; border: 1px solid #e5e7eb; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #4b5563; text-decoration: none; }
+        .footer-bottom { border-top: 1px solid #e5e7eb; margin-top: 1.5rem; padding-top: 1rem; color: #6b7280; font-size: 0.85rem; text-align: center; }
+        @@media (max-width: 768px) {
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-col { text-align: center; }
+            .footer-brand { justify-content: center; }
+            .footer-social { justify-content: center; }
+        }
+    </style>
+</footer>

@@ -1,0 +1,48 @@
+@{
+    Layout = null;
+    var ctrl = (string)ViewContext.RouteData.Values["controller"] ?? string.Empty;
+    var act = (string)ViewContext.RouteData.Values["action"] ?? string.Empty;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>
+        html, body { height: 100%; }
+        body { margin: 0; }
+        .admin-shell { display: flex; height: 100vh; overflow: hidden; }
+        .admin-sidebar { width: 260px; background: #0f172a; color: #e5e7eb; display: flex; flex-direction: column; padding: 1rem; }
+        .admin-brand { display:flex; align-items:center; gap:.6rem; font-weight:800; margin-bottom:1rem; color: #fff; }
+        .admin-menu a { display:block; padding:.6rem .8rem; border-radius:.6rem; color:#e5e7eb; text-decoration:none; font-weight:600; margin-bottom:.25rem; }
+        .admin-menu a.active { background:#1f2937; }
+        .admin-content { flex: 1; overflow-y: auto; background:#f8fafc; }
+        .admin-content-inner { padding: 1.5rem; }
+    </style>
+</head>
+<body>
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <div class="admin-brand">
+                <span style="width:10px;height:10px;border-radius:999px;background:#22c55e;display:inline-block;"></span>
+                <span>ShopSphere Admin</span>
+            </div>
+            <nav class="admin-menu">
+                <a class="@(ctrl=="Admin" && act=="Dashboard" ? "active" : "")" asp-controller="Admin" asp-action="Dashboard">Dashboard</a>
+                <a class="@(ctrl=="Product" && act=="AdminList" ? "active" : "")" asp-controller="Product" asp-action="AdminList">Products</a>
+                <a class="@(ctrl=="Product" && (act=="AddProduct" || act=="EditProduct") ? "active" : "")" asp-controller="Product" asp-action="AddProduct">Add Product</a>
+                <a class="@(ctrl=="Account" && act=="Profile" ? "active" : "")" asp-controller="Account" asp-action="Profile">Profile</a>
+                <a asp-controller="Account" asp-action="Logout">Log out</a>
+            </nav>
+        </aside>
+        <main class="admin-content">
+            <div class="admin-content-inner">
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

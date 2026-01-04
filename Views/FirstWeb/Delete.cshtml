@@ -1,0 +1,161 @@
+﻿@model ShopSphereWeb.Models.DataModel
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<style>
+    :root {
+        --primary: #5b21b6;
+        --secondary: #fb7185;
+        --accent: #0891b2;
+        --danger: #ef4444;
+        --light-bg: #f8f9fa;
+    }
+
+    body {
+        background: var(--light-bg);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    .delete-container {
+        max-width: 700px;
+        margin: 60px auto;
+        background: white;
+        padding: 2.5rem;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        border-top: 8px solid var(--primary);
+        animation: fadeIn 0.4s ease;
+    }
+
+    @@keyframes fadeIn {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+
+    .delete-header {
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+        .delete-header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .delete-header p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-top: 0.25rem;
+        }
+
+    .details-box {
+        margin-top: 2rem;
+        background: #fafafa;
+        padding: 1.5rem;
+        border-radius: 12px;
+        border: 1px solid #eee;
+    }
+
+    dt {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #444;
+        margin-bottom: 4px;
+    }
+
+    dd {
+        margin-bottom: 1rem;
+        font-size: 1rem;
+        color: #555;
+    }
+
+    .btn-danger-custom {
+        background: #ef4444;
+        color: white;
+        padding: 0.7rem 1.3rem;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .btn-danger-custom:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3);
+        }
+
+    .btn-secondary-link {
+        color: var(--primary);
+        margin-left: 1rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+        .btn-secondary-link:hover {
+            color: var(--secondary);
+        }
+
+    .gradient-bar {
+        width: 100%;
+        height: 180px;
+        border-radius: 16px;
+        margin-bottom: 2rem;
+        background: linear-gradient(135deg, #5b21b6, #0891b2, #fb7185);
+    }
+</style>
+
+<div class="gradient-bar"></div>
+
+<div class="delete-container">
+
+    <div class="delete-header">
+        <h1>Delete Account</h1>
+        <p>Are you sure you want to delete this user? This action cannot be undone.</p>
+    </div>
+
+    <div class="details-box">
+        <dl class="row">
+            <dt class="col-sm-4">First Name</dt>
+            <dd class="col-sm-8">@Model.FName</dd>
+
+            <dt class="col-sm-4">Last Name</dt>
+            <dd class="col-sm-8">@Model.LName</dd>
+
+            <dt class="col-sm-4">Email</dt>
+            <dd class="col-sm-8">@Model.Email</dd>
+
+            <dt class="col-sm-4">Phone</dt>
+            <dd class="col-sm-8">@Model.Phone</dd>
+
+            <dt class="col-sm-4">Password</dt>
+            <dd class="col-sm-8">@Model.password</dd>
+
+            <dt class="col-sm-4">Confirm Password</dt>
+            <dd class="col-sm-8">@Model.CNPass</dd>
+
+            <dt class="col-sm-4">Address</dt>
+            <dd class="col-sm-8">@Model.Address</dd>
+        </dl>
+    </div>
+
+    <form asp-action="Delete" style="text-align:center; margin-top: 1.5rem;">
+        <input type="hidden" asp-for="CustId" />
+        <input type="submit" value="Delete" class="btn-danger-custom" />
+        <a asp-action="Index" class="btn-secondary-link">Back to List</a>
+    </form>
+</div>

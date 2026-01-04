@@ -1,0 +1,75 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    var totalCustomers = (int)(ViewBag.TotalCustomers ?? 0);
+    var totalProducts = (int)(ViewBag.TotalProducts ?? 0);
+    var totalOrders = (int)(ViewBag.TotalOrders ?? 0);
+    var revenue = (decimal)(ViewBag.Revenue ?? 0m);
+    var recentOrders = ViewBag.RecentOrders as List<ShopSphereWeb.Models.Order> ?? new List<ShopSphereWeb.Models.Order>();
+}
+<style>
+    .grid { display:grid; grid-template-columns: repeat(4,1fr); gap:1rem; }
+    .card { background:white; border-radius:12px; padding:1rem; box-shadow:0 4px 18px rgba(0,0,0,0.06); }
+    .card-title { font-size:.95rem; color:#6b7280; }
+    .card-value { font-size:1.6rem; font-weight:800; color:#111827; }
+    .table { width:100%; border-collapse: separate; border-spacing:0 10px; }
+    .table th, .table td { background:white; padding:.8rem; }
+    .table th { text-align:left; color:#374151; font-weight:800; }
+    .status { font-weight:700; border-radius:999px; padding:.15rem .5rem; }
+    .status.Paid { background:#dcfce7; color:#14532d; }
+    .status.Completed { background:#dbeafe; color:#1e40af; }
+    .status.Delivered { background:#fde68a; color:#92400e; }
+    .status.Pending { background:#fee2e2; color:#7f1d1d; }
+    .header-row { display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem; }
+</style>
+<div>
+    <div class="grid">
+        <div class="card">
+            <div class="card-title">Revenue</div>
+            <div class="card-value">$@revenue.ToString("F2")</div>
+        </div>
+        <div class="card">
+            <div class="card-title">Orders</div>
+            <div class="card-value">@totalOrders</div>
+        </div>
+        <div class="card">
+            <div class="card-title">Products</div>
+            <div class="card-value">@totalProducts</div>
+        </div>
+        <div class="card">
+            <div class="card-title">Customers</div>
+            <div class="card-value">@totalCustomers</div>
+        </div>
+    </div>
+    <div class="card" style="margin-top:1rem;">
+        <div class="header-row">
+            <div style="font-weight:800;color:#111827;">Recent Orders</div>
+            <div>
+                <a asp-controller="Home" asp-action="Index" style="text-decoration:none;color:#2563eb;font-weight:700;">View Store</a>
+            </div>
+        </div>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Order</th>
+                    <th>Customer</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var o in recentOrders)
+                {
+                    var name = o.Customer != null ? $"{o.Customer.FName} {o.Customer.LName}" : "Unknown";
+                    <tr>
+                        <td>#@o.OrderId</td>
+                        <td>@name</td>
+                        <td><span class="status @o.Status">@o.Status</span></td>
+                        <td>$@o.TotalAmount.ToString("F2")</td>
+                        <td>@o.OrderDate.ToString("MMM d")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
